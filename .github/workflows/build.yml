@@ -22,13 +22,13 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Base Setup
       uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
 
     - name: Install dependencies
-      run: python -m pip install -U "jupyterlab>=4.0.0,<5"
+      run: python -m pip install -U "jupyterlab>=4.6.0,<5"
 
     - name: Lint the extension
       run: |
@@ -54,7 +54,7 @@ jobs:
         python -m build
 
     - name: Upload extension packages
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: extension-artifacts-${{ matrix.package }}
         path: packages/${{ matrix.package }}/dist/*
@@ -69,14 +69,16 @@ jobs:
         package:
           - jupyterlab-cursor-dark
           - jupyterlab-cursor-light
+        # The lowest and the highest supported versions
+        python-version: ['3.11', '3.15']
 
     steps:
     - name: Install Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
-        python-version: '3.10'
+        python-version: ${{ matrix.python-version }}
         architecture: 'x64'
-    - uses: actions/download-artifact@v4
+    - uses: actions/download-artifact@v8
       with:
         name: extension-artifacts-${{ matrix.package }}
     - name: Install and Test
@@ -86,7 +88,7 @@ jobs:
         sudo rm -rf $(which node)
         sudo rm -rf $(which node)
 
-        pip install "jupyterlab>=4.0.0,<5" *.whl
+        pip install "jupyterlab>=4.6.0,<5" *.whl
 
         jupyter labextension list
         jupyter labextension list 2>&1 | grep -ie "${{ matrix.package }}.*OK"
@@ -97,6 +99,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
       - uses: jupyterlab/maintainer-tools/.github/actions/check-links@v1
