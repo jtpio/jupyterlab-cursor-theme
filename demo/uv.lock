@@ -725,9 +725,23 @@ wheels = [
 name = "jupyterlab-cursor-dark"
 source = { editable = "../packages/jupyterlab-cursor-dark" }
 
+[package.metadata]
+requires-dist = [
+    { name = "jupyter-builder", marker = "extra == 'dev'", specifier = ">=1.2.0,<2" },
+    { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.6.0,<5" },
+]
+provides-extras = ["dev"]
+
 [[package]]
 name = "jupyterlab-cursor-light"
 source = { editable = "../packages/jupyterlab-cursor-light" }
+
+[package.metadata]
+requires-dist = [
+    { name = "jupyter-builder", marker = "extra == 'dev'", specifier = ">=1.2.0,<2" },
+    { name = "jupyterlab", marker = "extra == 'dev'", specifier = ">=4.6.0,<5" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "jupyterlab-pygments"
