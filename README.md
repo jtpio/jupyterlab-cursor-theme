@@ -27,7 +27,7 @@ This repository contains two JupyterLab theme extensions:
 
 ## Try it in your browser
 
-- **https://jtpio.github.io/jupyterlab-cursor-theme**
+- **<https://jtpio.github.io/jupyterlab-cursor-theme>**
 
 ## Requirements
 
